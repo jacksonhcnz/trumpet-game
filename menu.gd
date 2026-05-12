@@ -9,7 +9,15 @@ func _ready():
 	$CenterContainer/VBoxContainer/Profiles.connect("pressed", _on_profiles_pressed)
 	$CenterContainer/VBoxContainer/Options.connect("pressed", _on_options_pressed)
 	$CenterContainer/VBoxContainer/Exit.connect("pressed", _on_exit_pressed)
+	for item in menu_items:
+		var btn = $CenterContainer/VBoxContainer.get_node(item)
+		btn.focus_mode = Control.FOCUS_ALL
+		btn.focus_neighbor_bottom = NodePath(".")
+		btn.focus_neighbor_top = NodePath(".")
+		btn.focus_next = NodePath(".")
+		btn.focus_previous = NodePath(".")
 	update_selection()
+	
 
 func _input(event):
 	if event.is_action_pressed("ui_down"):
@@ -22,8 +30,10 @@ func _input(event):
 		activate_current()
 
 func update_selection():
+	print("index: ", current_index, " item: ", menu_items[current_index])
 	for i in menu_items.size():
 		var btn = $CenterContainer/VBoxContainer.get_node(menu_items[i])
+		btn.focus_mode = Control.FOCUS_ALL
 		if i == current_index:
 			btn.grab_focus()
 
